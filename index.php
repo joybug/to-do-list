@@ -828,67 +828,195 @@
         <!-- 통계 섹션 -->
         <div class="glass-card p-4 mb-6">
             <!-- 선택된 날짜 통계 -->
-            <div class="text-center mb-4">
-                <h3 class="text-lg font-semibold text-white mb-2">
-                    <i class="fas fa-chart-bar text-blue-300 mr-2"></i>
-                    선택된 날짜 통계
-                </h3>
-                <p class="text-sm text-blue-200" id="statsDateInfo">오늘 날짜의 할 일 현황</p>
+            <div class="mb-6">
+                <div class="text-center mb-4">
+                    <div class="inline-flex items-center gap-2 mb-2">
+                        <div class="w-8 h-8 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-lg flex items-center justify-center border border-blue-400/30">
+                            <i class="fas fa-chart-line text-lg text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">선택된 날짜 통계</h3>
+                    </div>
+                    <p class="text-xs text-blue-200/80" id="statsDateInfo">오늘 날짜의 할 일 현황</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- 전체 할 일 -->
+                    <div class="relative group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-cyan-500/10 rounded-xl blur-lg group-hover:blur-xl transition-all duration-500"></div>
+                        <div class="relative glass-card p-4 rounded-xl border border-blue-400/20 hover:border-blue-400/40 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-gradient-to-br from-blue-500/30 to-cyan-500/30 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-list-ul text-sm text-blue-300"></i>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xs text-blue-200/60 font-medium">전체</div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 mb-1" id="totalCount">0</div>
+                                <div class="text-xs text-blue-200/80 font-medium">할 일</div>
+                            </div>
+                            <div class="mt-3 pt-2 border-t border-blue-400/20">
+                                <div class="flex items-center justify-center gap-1 text-xs text-blue-200/60">
+                                    <i class="fas fa-info-circle text-xs"></i>
+                                    <span>선택된 날짜 기준</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 진행중인 할 일 -->
+                    <div class="relative group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-yellow-500/10 to-orange-500/10 rounded-xl blur-lg group-hover:blur-xl transition-all duration-500"></div>
+                        <div class="relative glass-card p-4 rounded-xl border border-yellow-400/20 hover:border-yellow-400/40 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-gradient-to-br from-yellow-500/30 to-orange-500/30 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-clock text-sm text-yellow-300"></i>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xs text-yellow-200/60 font-medium">진행중</div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-400 mb-1" id="pendingCount">0</div>
+                                <div class="text-xs text-yellow-200/80 font-medium">할 일</div>
+                            </div>
+                            <div class="mt-3 pt-2 border-t border-yellow-400/20">
+                                <div class="flex items-center justify-center gap-1 text-xs text-yellow-200/60">
+                                    <i class="fas fa-hourglass-half text-xs"></i>
+                                    <span>아직 완료되지 않음</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 완료된 할 일 -->
+                    <div class="relative group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-500/10 to-emerald-500/10 rounded-xl blur-lg group-hover:blur-xl transition-all duration-500"></div>
+                        <div class="relative glass-card p-4 rounded-xl border border-green-400/20 hover:border-green-400/40 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-gradient-to-br from-green-500/30 to-emerald-500/30 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-check-circle text-sm text-green-300"></i>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xs text-green-200/60 font-medium">완료</div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-400 mb-1" id="completedCount">0</div>
+                                <div class="text-xs text-green-200/80 font-medium">할 일</div>
+                            </div>
+                            <div class="mt-3 pt-2 border-t border-green-400/20">
+                                <div class="flex items-center justify-center gap-1 text-xs text-green-200/60">
+                                    <i class="fas fa-trophy text-xs"></i>
+                                    <span>달성 완료!</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div class="glass-card p-4 text-center transform hover:scale-105 transition-all duration-300">
-                    <div class="flex items-center justify-center gap-2 mb-2">
-                        <i class="fas fa-list-ul text-blue-300 text-xl"></i>
-                        <div class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400" id="totalCount">0</div>
-                    </div>
-                    <div class="text-sm text-blue-200 font-medium">전체</div>
+            
+            <!-- 구분선 -->
+            <div class="relative my-6">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-white/10"></div>
                 </div>
-                <div class="glass-card p-4 text-center transform hover:scale-105 transition-all duration-300">
-                    <div class="flex items-center justify-center gap-2 mb-2">
-                        <i class="fas fa-clock text-yellow-300 text-xl"></i>
-                        <div class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-400" id="pendingCount">0</div>
+                <div class="relative flex justify-center">
+                    <div class="px-3 bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
+                        <div class="w-6 h-6 bg-gradient-to-br from-purple-500/30 to-pink-500/30 rounded-full flex items-center justify-center border border-purple-400/30">
+                            <i class="fas fa-globe text-purple-300 text-xs"></i>
+                        </div>
                     </div>
-                    <div class="text-sm text-blue-200 font-medium">진행중</div>
-                </div>
-                <div class="glass-card p-4 text-center transform hover:scale-105 transition-all duration-300">
-                    <div class="flex items-center justify-center gap-2 mb-2">
-                        <i class="fas fa-check-circle text-green-300 text-xl"></i>
-                        <div class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-400" id="completedCount">0</div>
-                    </div>
-                    <div class="text-sm text-blue-200 font-medium">완료</div>
                 </div>
             </div>
             
             <!-- 전체 통계 -->
-            <div class="border-t border-white/20 pt-4">
+            <div>
                 <div class="text-center mb-4">
-                    <h3 class="text-lg font-semibold text-white mb-2">
-                        <i class="fas fa-globe text-purple-300 mr-2"></i>
-                        전체 통계
-                    </h3>
-                    <p class="text-sm text-purple-200">모든 날짜의 할 일 현황</p>
+                    <div class="inline-flex items-center gap-2 mb-2">
+                        <div class="w-8 h-8 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-lg flex items-center justify-center border border-purple-400/30">
+                            <i class="fas fa-globe-americas text-lg text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">전체 통계</h3>
+                    </div>
+                    <p class="text-xs text-purple-200/80">모든 날짜의 할 일 현황</p>
                 </div>
+                
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="glass-card p-4 text-center transform hover:scale-105 transition-all duration-300">
-                        <div class="flex items-center justify-center gap-2 mb-2">
-                            <i class="fas fa-list-ul text-purple-300 text-xl"></i>
-                            <div class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400" id="totalAllCount">0</div>
+                    <!-- 전체 할 일 -->
+                    <div class="relative group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-pink-500/10 rounded-xl blur-lg group-hover:blur-xl transition-all duration-500"></div>
+                        <div class="relative glass-card p-4 rounded-xl border border-purple-400/20 hover:border-purple-400/40 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-gradient-to-br from-purple-500/30 to-pink-500/30 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-layer-group text-sm text-purple-300"></i>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xs text-purple-200/60 font-medium">전체</div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 mb-1" id="totalAllCount">0</div>
+                                <div class="text-xs text-purple-200/80 font-medium">할 일</div>
+                            </div>
+                            <div class="mt-3 pt-2 border-t border-purple-400/20">
+                                <div class="flex items-center justify-center gap-1 text-xs text-purple-200/60">
+                                    <i class="fas fa-calendar-alt text-xs"></i>
+                                    <span>모든 날짜</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="text-sm text-purple-200 font-medium">전체</div>
                     </div>
-                    <div class="glass-card p-4 text-center transform hover:scale-105 transition-all duration-300">
-                        <div class="flex items-center justify-center gap-2 mb-2">
-                            <i class="fas fa-clock text-orange-300 text-xl"></i>
-                            <div class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-400" id="pendingAllCount">0</div>
+                    
+                    <!-- 진행중인 할 일 -->
+                    <div class="relative group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-red-500/10 rounded-xl blur-lg group-hover:blur-xl transition-all duration-500"></div>
+                        <div class="relative glass-card p-4 rounded-xl border border-orange-400/20 hover:border-orange-400/40 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-gradient-to-br from-orange-500/30 to-red-500/30 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-hourglass-start text-sm text-orange-300"></i>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xs text-orange-200/60 font-medium">진행중</div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-400 mb-1" id="pendingAllCount">0</div>
+                                <div class="text-xs text-orange-200/80 font-medium">할 일</div>
+                            </div>
+                            <div class="mt-3 pt-2 border-t border-orange-400/20">
+                                <div class="flex items-center justify-center gap-1 text-xs text-orange-200/60">
+                                    <i class="fas fa-play-circle text-xs"></i>
+                                    <span>진행 중</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="text-sm text-orange-200 font-medium">진행중</div>
                     </div>
-                    <div class="glass-card p-4 text-center transform hover:scale-105 transition-all duration-300">
-                        <div class="flex items-center justify-center gap-2 mb-2">
-                            <i class="fas fa-check-circle text-emerald-300 text-xl"></i>
-                            <div class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400" id="completedAllCount">0</div>
+                    
+                    <!-- 완료된 할 일 -->
+                    <div class="relative group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 rounded-xl blur-lg group-hover:blur-xl transition-all duration-500"></div>
+                        <div class="relative glass-card p-4 rounded-xl border border-emerald-400/20 hover:border-emerald-400/40 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-gradient-to-br from-emerald-500/30 to-teal-500/30 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-check-double text-sm text-emerald-300"></i>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xs text-emerald-200/60 font-medium">완료</div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400 mb-1" id="completedAllCount">0</div>
+                                <div class="text-xs text-emerald-200/80 font-medium">할 일</div>
+                            </div>
+                            <div class="mt-3 pt-2 border-t border-emerald-400/20">
+                                <div class="flex items-center justify-center gap-1 text-xs text-emerald-200/60">
+                                    <i class="fas fa-medal text-xs"></i>
+                                    <span>성취 완료!</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="text-sm text-emerald-200 font-medium">완료</div>
                     </div>
                 </div>
             </div>
